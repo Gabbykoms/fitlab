@@ -1,6 +1,6 @@
 # FitLab: Generate outfit ideas
 
-Status: Draft — under review.
+Status: Approved by Gabriel, Nadia and Patrick, 2026-12-18.
 Named team approver: Gabriel.
 
 ## Purpose

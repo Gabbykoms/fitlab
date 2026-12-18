@@ -1,6 +1,6 @@
 # FitLab — Architecture Specification
 
-**Status:** Design (Week 5 deliverable)
+**Status:** Approved (Week 5 design, with the amendments below)
 **Date:** 2026-10-25
 **Scope:** Formal specification for every component in `plan.md`: app server, database, weather, generator, critique, front end.
 **Inputs:** `intent/*.md` (7 approved intent documents), `plan.md`, `team-project-1.md`.
@@ -1212,7 +1212,7 @@ This sits under the $20 threshold the assignment names, with no explanation requ
 **Prepared by:** Claude Code, for the FitLab team (Gabriel, Nadia, Patrick)
 **Review required before build:** every component's language and model decision needs a named team member's sign-off, and Section 7 needs a second reader who will write `tests/test_critique.py` against it.
 
-Approved by: Nadia (pending team review), 2026-10-25
+Approved by: Gabriel, Nadia and Patrick, 2026-12-18 (team review complete; first approved by Nadia, 2026-10-25)
 
 
 ## Backend implementation amendment
