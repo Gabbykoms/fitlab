@@ -1,0 +1,246 @@
+[
+  {
+    "name": "football-opt0-retried",
+    "image": "renders/a5ad5e2bf4f29c6afa056f3751132ab3.png",
+    "brief": {
+      "occasion": "Football game",
+      "aesthetic": "Sporty",
+      "styling_preference": "feminine",
+      "event_date": "2026-11-07",
+      "event_time": "14:30",
+      "notes": "Clean, comfortable, steeze, young"
+    },
+    "weather": {
+      "available": true,
+      "location_name": "Chicago, Illinois, United States",
+      "latitude": 41.85003,
+      "longitude": -87.65005,
+      "timezone": "America/Chicago",
+      "event_local_datetime": "2026-11-07T14:30",
+      "temperature_f": 51.8,
+      "feels_like_f": 47.0,
+      "precipitation_probability": 3,
+      "precipitation_mm": 0.0,
+      "wind_speed_mph": 5.2,
+      "weather_code": 3,
+      "condition_label": "Overcast",
+      "layering_advice": "light layering; a mid-weight jacket",
+      "unavailable_reason": null
+    },
+    "references": []
+  },
+  {
+    "name": "football-opt2-exhausted",
+    "image": "renders/cd6eec6a4c2a6944fde119e084801101.png",
+    "brief": {
+      "occasion": "Football game",
+      "aesthetic": "Sporty",
+      "styling_preference": "feminine",
+      "event_date": "2026-11-07",
+      "event_time": "14:30",
+      "notes": "Clean, comfortable, steeze, young"
+    },
+    "weather": {
+      "available": true,
+      "location_name": "Chicago, Illinois, United States",
+      "latitude": 41.85003,
+      "longitude": -87.65005,
+      "timezone": "America/Chicago",
+      "event_local_datetime": "2026-11-07T14:30",
+      "temperature_f": 51.8,
+      "feels_like_f": 47.0,
+      "precipitation_probability": 3,
+      "precipitation_mm": 0.0,
+      "wind_speed_mph": 5.2,
+      "weather_code": 3,
+      "condition_label": "Overcast",
+      "layering_advice": "light layering; a mid-weight jacket",
+      "unavailable_reason": null
+    },
+    "references": []
+  },
+  {
+    "name": "wrestling-opt0-retried",
+    "image": "renders/d4fb8bfa4d8cb03d9e85d02e65d6bcc1.png",
+    "brief": {
+      "occasion": "Wrestling match",
+      "aesthetic": "Sporty",
+      "styling_preference": "masculine",
+      "event_date": "2026-11-07",
+      "event_time": "14:30",
+      "notes": "Clean, comfortable, steeze, young"
+    },
+    "weather": {
+      "available": true,
+      "location_name": "Fairfield, California, United States",
+      "latitude": 38.24936,
+      "longitude": -122.03997,
+      "timezone": "America/Los_Angeles",
+      "event_local_datetime": "2026-11-07T14:30",
+      "temperature_f": 78.6,
+      "feels_like_f": 74.1,
+      "precipitation_probability": 0,
+      "precipitation_mm": 0.0,
+      "wind_speed_mph": 3.7,
+      "weather_code": 0,
+      "condition_label": "Clear",
+      "layering_advice": "light, breathable layers",
+      "unavailable_reason": null
+    },
+    "references": []
+  },
+  {
+    "name": "wrestling-opt2-retried",
+    "image": "renders/db95660d620e53b372e0cd7df92a0d41.png",
+    "brief": {
+      "occasion": "Wrestling match",
+      "aesthetic": "Sporty",
+      "styling_preference": "masculine",
+      "event_date": "2026-11-07",
+      "event_time": "14:30",
+      "notes": "Clean, comfortable, steeze, young"
+    },
+    "weather": {
+      "available": true,
+      "location_name": "Fairfield, California, United States",
+      "latitude": 38.24936,
+      "longitude": -122.03997,
+      "timezone": "America/Los_Angeles",
+      "event_local_datetime": "2026-11-07T14:30",
+      "temperature_f": 78.6,
+      "feels_like_f": 74.1,
+      "precipitation_probability": 0,
+      "precipitation_mm": 0.0,
+      "wind_speed_mph": 3.7,
+      "weather_code": 0,
+      "condition_label": "Clear",
+      "layering_advice": "light, breathable layers",
+      "unavailable_reason": null
+    },
+    "references": []
+  },
+  {
+    "name": "wrestling-opt1-first-try",
+    "image": "renders/d15d9207d1b20cccd402d0948b7bc416.png",
+    "brief": {
+      "occasion": "Wrestling match",
+      "aesthetic": "Sporty",
+      "styling_preference": "masculine",
+      "event_date": "2026-11-07",
+      "event_time": "14:30",
+      "notes": "Clean, comfortable, steeze, young"
+    },
+    "weather": {
+      "available": true,
+      "location_name": "Fairfield, California, United States",
+      "latitude": 38.24936,
+      "longitude": -122.03997,
+      "timezone": "America/Los_Angeles",
+      "event_local_datetime": "2026-11-07T14:30",
+      "temperature_f": 78.6,
+      "feels_like_f": 74.1,
+      "precipitation_probability": 0,
+      "precipitation_mm": 0.0,
+      "wind_speed_mph": 3.7,
+      "weather_code": 0,
+      "condition_label": "Clear",
+      "layering_advice": "light, breathable layers",
+      "unavailable_reason": null
+    },
+    "references": []
+  },
+  {
+    "name": "gala-opt2-first-try",
+    "image": "renders/f5b80449a76495841e1684564eca9197.png",
+    "brief": {
+      "occasion": "science gala",
+      "aesthetic": "Fancy, rich, smart",
+      "styling_preference": "unisex",
+      "event_date": "2026-11-07",
+      "event_time": "20:00",
+      "notes": "Avoid bright colors, i have a gold pin id like to wear, and sunglasses"
+    },
+    "weather": {
+      "available": true,
+      "location_name": "Hartford, Connecticut, United States",
+      "latitude": 41.76371,
+      "longitude": -72.68509,
+      "timezone": "America/New_York",
+      "event_local_datetime": "2026-11-07T20:00",
+      "temperature_f": 50.5,
+      "feels_like_f": 43.6,
+      "precipitation_probability": 20,
+      "precipitation_mm": 0.0,
+      "wind_speed_mph": 7.8,
+      "weather_code": 0,
+      "condition_label": "Clear",
+      "layering_advice": "heavy layers and a coat",
+      "unavailable_reason": null
+    },
+    "references": []
+  },
+  {
+    "name": "upload-wrestling-tee-vs-wrestling-render",
+    "image": "renders/d4fb8bfa4d8cb03d9e85d02e65d6bcc1.png",
+    "brief": {
+      "occasion": "Wrestling match",
+      "aesthetic": "Sporty",
+      "styling_preference": "masculine",
+      "event_date": "2026-11-07",
+      "event_time": "14:30",
+      "notes": "Clean, comfortable, steeze, young. Wear my uploaded navy Fairfield Wrestling tee."
+    },
+    "weather": {
+      "available": true,
+      "location_name": "Fairfield, California, United States",
+      "latitude": 38.24936,
+      "longitude": -122.03997,
+      "timezone": "America/Los_Angeles",
+      "event_local_datetime": "2026-11-07T14:30",
+      "temperature_f": 78.6,
+      "feels_like_f": 74.1,
+      "precipitation_probability": 0,
+      "precipitation_mm": 0.0,
+      "wind_speed_mph": 3.7,
+      "weather_code": 0,
+      "condition_label": "Clear",
+      "layering_advice": "light, breathable layers",
+      "unavailable_reason": null
+    },
+    "references": [
+      "uploads/f089c13fc1db28d8f6417168360a60b2.png"
+    ]
+  },
+  {
+    "name": "upload-wrestling-tee-vs-gala-render",
+    "image": "renders/f5b80449a76495841e1684564eca9197.png",
+    "brief": {
+      "occasion": "science gala",
+      "aesthetic": "Fancy, rich, smart",
+      "styling_preference": "unisex",
+      "event_date": "2026-11-07",
+      "event_time": "20:00",
+      "notes": "Clean, comfortable, steeze, young. Wear my uploaded navy Fairfield Wrestling tee."
+    },
+    "weather": {
+      "available": true,
+      "location_name": "Hartford, Connecticut, United States",
+      "latitude": 41.76371,
+      "longitude": -72.68509,
+      "timezone": "America/New_York",
+      "event_local_datetime": "2026-11-07T20:00",
+      "temperature_f": 50.5,
+      "feels_like_f": 43.6,
+      "precipitation_probability": 20,
+      "precipitation_mm": 0.0,
+      "wind_speed_mph": 7.8,
+      "weather_code": 0,
+      "condition_label": "Clear",
+      "layering_advice": "heavy layers and a coat",
+      "unavailable_reason": null
+    },
+    "references": [
+      "uploads/f089c13fc1db28d8f6417168360a60b2.png"
+    ]
+  }
+]
