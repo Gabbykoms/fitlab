@@ -1,0 +1,82 @@
+[
+  {
+    "name": "football-opt0-retried",
+    "why": "live critic retried twice (3 attempts); 3-panel composite (F3)",
+    "job": "7c0971c9",
+    "option": 0,
+    "live_attempts": 3,
+    "live_retry_exhausted": false,
+    "live_final_overall": 84,
+    "live_final_retry": false
+  },
+  {
+    "name": "football-opt2-exhausted",
+    "why": "live critic exhausted retries",
+    "job": "7c0971c9",
+    "option": 2,
+    "live_attempts": 3,
+    "live_retry_exhausted": true,
+    "live_final_overall": 82,
+    "live_final_retry": true
+  },
+  {
+    "name": "wrestling-opt0-retried",
+    "why": "live critic retried twice",
+    "job": "f9cb71c6",
+    "option": 0,
+    "live_attempts": 3,
+    "live_retry_exhausted": false,
+    "live_final_overall": 80,
+    "live_final_retry": false
+  },
+  {
+    "name": "wrestling-opt2-retried",
+    "why": "live critic retried twice",
+    "job": "f9cb71c6",
+    "option": 2,
+    "live_attempts": 3,
+    "live_retry_exhausted": false,
+    "live_final_overall": 79,
+    "live_final_retry": false
+  },
+  {
+    "name": "wrestling-opt1-first-try",
+    "why": "control: passed first attempt",
+    "job": "f9cb71c6",
+    "option": 1,
+    "live_attempts": 1,
+    "live_retry_exhausted": false,
+    "live_final_overall": 79,
+    "live_final_retry": false
+  },
+  {
+    "name": "gala-opt2-first-try",
+    "why": "control: passed first attempt; two-panel composite",
+    "job": "89c07b29",
+    "option": 2,
+    "live_attempts": 1,
+    "live_retry_exhausted": false,
+    "live_final_overall": 93,
+    "live_final_retry": false
+  },
+  {
+    "name": "upload-wrestling-tee-vs-wrestling-render",
+    "why": "upload fidelity: the render does not use the uploaded tee",
+    "job": "f9cb71c6",
+    "option": 0,
+    "live_attempts": 3,
+    "live_retry_exhausted": false,
+    "live_final_overall": 80,
+    "live_final_retry": false
+  },
+  {
+    "name": "upload-wrestling-tee-vs-gala-render",
+    "why": "upload fidelity: clear mismatch (dark tailoring vs tee)",
+    "job": "89c07b29",
+    "option": 2,
+    "live_attempts": 1,
+    "live_retry_exhausted": false,
+    "live_final_overall": 93,
+    "live_final_retry": false
+  }
+]

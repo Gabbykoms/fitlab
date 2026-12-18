@@ -1,11 +1,11 @@
 """No-key tests for the checklist checker (spec.md section 11.1, behaviors G-1 to G-7)."""
-from pathlib import Path
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from checklist import check_checklist, disagreements, extract_json, text_matches  # noqa: E402
+from checklist import check_checklist, disagreements, extract_json, text_matches
 
 REQS = [
     'There is a faceless display mannequin, not a real person',

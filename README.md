@@ -1,6 +1,6 @@
 # FitLab
 
-**Version 0.1.0**: front-end preview. The web front end is complete and runs against a local stand-in API. The real backend now includes persistent accounts, wardrobe storage, weather, generation jobs, critique/retries, remixing, and saved looks. Offline integration tests pass; live AI quality and deployment are still unverified.
+**Version 0.1.0**: feature-complete, running locally against live providers. The front end, accounts, wardrobe uploads, event weather, three-option generation, vision critique with retries, remixing and saved looks are all merged to `main`. 117 offline tests pass. The first live end-to-end run succeeded on 2026-10-31 (see [`CHECKS.md`](CHECKS.md)). The app has **not been deployed** yet. The cheap-vs-strong critique comparison was run on 2026-12-18 (see [`CHECKS.md`](CHECKS.md)).
 
 FitLab is an AI outfit studio. You describe an occasion, and FitLab generates three outfit ideas on fictional mannequins. A vision model then critiques each generated image against your brief and the event-day weather. It is a CPSC 415 Team Project 1 (multimodal web app) built by Gabriel, Nadia and Patrick.
 
@@ -95,21 +95,41 @@ Set `OPENROUTER_API_KEY` in the server environment for upload preflight and gene
 
 ## Project status
 
+As of 2026-12-18.
+
 | Item | Status |
 |---|---|
-| Front end and browser tests | Done (branch `feature/frontend`) |
-| Critique engine | Parser reused from `critique-checker`; provider integration and retries implemented |
-| Accounts server and database | Implemented on `feature/backend` |
-| Weather, generator, styling persistence | Implemented; verified offline with fake providers |
-| Live provider evaluation | Pending; no billed inference run during backend implementation |
-| Live deployment URL | Not deployed yet |
-| Running API cost total | To be recorded from provider usage pages |
+| Front end and browser tests | Done. Merged in PR #2 |
+| Accounts, database, wardrobe, weather, generation, remix, saved looks | Done. Merged in PRs #3 and #6 |
+| Critique validator and scoring | Done, written test-first. Merged in PR #4 |
+| Provider account errors and partial results (CHECKS.md finding F1) | Fixed in `5add638`. Merged in PR #6 |
+| Offline test suite | 123 passing, excluding the two Playwright browser files (`pytest -q`) |
+| Live end-to-end run | Passed on 2026-10-31: 3 options in 32.3 s, with weather, critiques, remix and saved-look persistence. See `CHECKS.md` |
+| Open findings from the live run | F2 (remix fidelity is checked against text, not the source images), F3 (a two-panel composite image passed validation), F4 (no click-to-enlarge), F5 (letterboxed cards), F6 (people in backgrounds: the team still has to decide the rule). An uploaded marketplace screenshot's "30% OFF" overlay was copied into a render and not flagged by the critique |
+| Cheap-vs-strong critique comparison (`eval.py`) | **Done, 2026-12-18.** 8 real cases (4 retry-triggering, 2 first-try, 2 with an uploaded garment), both critics. Retry agreement was 5 of 8. The cheap critic missed an obvious upload-fidelity failure that the strong one caught. Results and decision are in `CHECKS.md` |
+| `ANNOTATION.md` | Every component is annotated (PR #9). Gabriel is rewriting his three sections in his own words |
+| Deployment | **Not deployed.** The Dockerfile exists but has not been built or validated on Render |
+| API cost | **About $20 in total** (see the cost note below) |
+
+### Cost
+
+**Running total: about $20** on OpenRouter. That was the team's credit limit, and we reached it during
+development: the HTTP 403 in `CHECKS.md` (finding F1) was the account hitting it. The 2026-12-18
+cheap-vs-strong critique eval added **$0.0235**.
+
+**Why it is near the course's ~$20 mark.** Image generation is about 90% of the cost.
+`google/gemini-3.1-flash-image` costs about $0.07 per image. One brief draws three options, and the
+critique can trigger up to two redraws each, so a single request can draw up to nine images (about $0.27
+for a typical brief plus a remix). Critique is cheap (`xiaomi/mimo-v2.6-flash`, under $0.001 per
+call), so the total is driven by how many briefs and remixes were generated live during development.
 
 ## Team
 
-- **Gabriel**: accounts and the generation pipeline
-- **Nadia**: weather service and outfit remixing
-- **Patrick**: vision critique, uploads, testing and deployment
+Roles below are taken from the commit history.
+
+- **Gabriel**: the backend. Accounts and sessions (`app.py`, `db.py`), outfit generation and the job pipeline (`services.py`, `generator.py`), weather (`weather.py`), uploads (`media.py`), critique provider integration, `eval.py`, the Dockerfile, `BACKEND.md` and `CLAUDE.md`. Also wrote the feature intent files and the stale-wardrobe-response fix (`27173a9`).
+- **Nadia**: `spec.md` for all components and the plan amendments, and the critique validator and scoring, written test-first (`tests/test_critique.py`, then the implementation). Also `CHECKS.md` (test milestone, browser checks, the live smoke test), `REVIEW.md`, the `tzdata` fix for Windows, and the draft annotations for critique, weather and remix.
+- **Patrick**: the front end (`static/`: page shell, styles, and every module from auth to saved looks), the Playwright browser suite and the `dev_server.py` mock API, the front-end design decisions in `spec.md`, the plan approval, and the fix for provider account errors and partial results (`5add638`).
 
 ## Rules this project follows
 

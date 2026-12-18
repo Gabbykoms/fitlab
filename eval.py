@@ -14,8 +14,15 @@ import asyncio
 import json
 from pathlib import Path
 
-from checklist import CHECKLIST_PROMPT, TEXT_PROMPT, check_checklist, disagreements, extract_json, text_matches
-from critique import critique_image
+from checklist import (
+    CHECKLIST_PROMPT,
+    TEXT_PROMPT,
+    check_checklist,
+    disagreements,
+    extract_json,
+    text_matches,
+)
+from critique import critique_image, derive_requirements
 from media import read_image
 from provider import OpenRouter, ProviderError
 
@@ -28,9 +35,12 @@ async def evaluate(cases, models):
     for index, case in enumerate(cases):
         image = read_image(case['image'])
         refs = [read_image(path) for path in case.get('references', [])]
+        # The same requirements services.py sends, so each critic sees what the app's critic sees.
+        requirements = derive_requirements(case['brief'])
         for model in models:
-            result = await critique_image(provider, image, case['brief'], case.get('weather', {'available': False}), refs, model=model)
-            results.append({'case': index, 'model': model, 'critique': result})
+            result = await critique_image(provider, image, case['brief'], case.get('weather', {'available': False}), refs,
+                                          model=model, requirements=requirements)
+            results.append({'case': index, 'name': case.get('name', str(index)), 'model': model, 'critique': result})
     return results
 
 

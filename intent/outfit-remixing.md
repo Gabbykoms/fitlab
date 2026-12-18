@@ -1,6 +1,6 @@
 # FitLab: Combine and refine outfits
 
-Status: Draft — Under review.
+Status: Approved by Gabriel, Nadia and Patrick, 2026-12-18.
 Named team approver: Nadia.
 
 ## Purpose
