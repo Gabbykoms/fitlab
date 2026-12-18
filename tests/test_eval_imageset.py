@@ -1,18 +1,18 @@
 """No-key tests for eval.py --imageset (spec.md 11.2): the checklist path with a fake provider."""
 import io
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-import eval as evaluation  # noqa: E402
-from PIL import Image  # noqa: E402
-from fakes import run_async  # noqa: E402 (FitLab's helper: safe when another test left a loop running)
+from fakes import run_async
+from PIL import Image
 
+import eval as evaluation
 
 
 class FakeProvider:
