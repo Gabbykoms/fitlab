@@ -1,7 +1,7 @@
 [
   {
     "name": "football-opt0-retried",
-    "image": "renders/a5ad5e2bf4f29c6afa056f3751132ab3.png",
+    "image": "evidence/critique-eval/images/a5ad5e2bf4f29c6afa056f3751132ab3.png",
     "brief": {
       "occasion": "Football game",
       "aesthetic": "Sporty",
@@ -31,7 +31,7 @@
   },
   {
     "name": "football-opt2-exhausted",
-    "image": "renders/cd6eec6a4c2a6944fde119e084801101.png",
+    "image": "evidence/critique-eval/images/cd6eec6a4c2a6944fde119e084801101.png",
     "brief": {
       "occasion": "Football game",
       "aesthetic": "Sporty",
@@ -61,7 +61,7 @@
   },
   {
     "name": "wrestling-opt0-retried",
-    "image": "renders/d4fb8bfa4d8cb03d9e85d02e65d6bcc1.png",
+    "image": "evidence/critique-eval/images/d4fb8bfa4d8cb03d9e85d02e65d6bcc1.png",
     "brief": {
       "occasion": "Wrestling match",
       "aesthetic": "Sporty",
@@ -91,7 +91,7 @@
   },
   {
     "name": "wrestling-opt2-retried",
-    "image": "renders/db95660d620e53b372e0cd7df92a0d41.png",
+    "image": "evidence/critique-eval/images/db95660d620e53b372e0cd7df92a0d41.png",
     "brief": {
       "occasion": "Wrestling match",
       "aesthetic": "Sporty",
@@ -121,7 +121,7 @@
   },
   {
     "name": "wrestling-opt1-first-try",
-    "image": "renders/d15d9207d1b20cccd402d0948b7bc416.png",
+    "image": "evidence/critique-eval/images/d15d9207d1b20cccd402d0948b7bc416.png",
     "brief": {
       "occasion": "Wrestling match",
       "aesthetic": "Sporty",
@@ -151,7 +151,7 @@
   },
   {
     "name": "gala-opt2-first-try",
-    "image": "renders/f5b80449a76495841e1684564eca9197.png",
+    "image": "evidence/critique-eval/images/f5b80449a76495841e1684564eca9197.png",
     "brief": {
       "occasion": "science gala",
       "aesthetic": "Fancy, rich, smart",
@@ -181,7 +181,7 @@
   },
   {
     "name": "upload-wrestling-tee-vs-wrestling-render",
-    "image": "renders/d4fb8bfa4d8cb03d9e85d02e65d6bcc1.png",
+    "image": "evidence/critique-eval/images/d4fb8bfa4d8cb03d9e85d02e65d6bcc1.png",
     "brief": {
       "occasion": "Wrestling match",
       "aesthetic": "Sporty",
@@ -208,12 +208,12 @@
       "unavailable_reason": null
     },
     "references": [
-      "uploads/f089c13fc1db28d8f6417168360a60b2.png"
+      "evidence/critique-eval/images/f089c13fc1db28d8f6417168360a60b2.png"
     ]
   },
   {
     "name": "upload-wrestling-tee-vs-gala-render",
-    "image": "renders/f5b80449a76495841e1684564eca9197.png",
+    "image": "evidence/critique-eval/images/f5b80449a76495841e1684564eca9197.png",
     "brief": {
       "occasion": "science gala",
       "aesthetic": "Fancy, rich, smart",
@@ -240,7 +240,7 @@
       "unavailable_reason": null
     },
     "references": [
-      "uploads/f089c13fc1db28d8f6417168360a60b2.png"
+      "evidence/critique-eval/images/f089c13fc1db28d8f6417168360a60b2.png"
     ]
   }
 ]

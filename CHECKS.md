@@ -647,7 +647,8 @@ Wrote 16 critiques. Compare against human judgments and reconcile cost with prov
 ```
 
 Wall time 4 min 13 s. Full critiques are in `evidence/critique-eval/results.json`. The
-live-app critiques for the same images are in `evidence/critique-eval/live-critiques.json`.
+live-app critiques for the same images are in `evidence/critique-eval/live-critiques.json`. The images
+(copied from the git-ignored `renders/` and `uploads/`) are in `evidence/critique-eval/images/`.
 
 **Fixed before the run.** `eval.py --cases` did not pass the requirements that
 `services.py` derives from the brief, so the critics in the eval were not asked what
@@ -661,7 +662,7 @@ so each one has the real brief and the real Open-Meteo weather it was generated 
   critic recommended a retry: two from the "Football game" brief (one of them exhausted
   its retries) and two from the "Wrestling match" brief. Each went through 3 attempts.
 - **First-try passes (2).** These are controls: one more wrestling option, and one "science gala" option.
-- **Upload fidelity (2).** The uploaded navy "Fairfield Wrestling" tee (`uploads/f089…png`)
+- **Upload fidelity (2).** The uploaded navy "Fairfield Wrestling" tee
   is given as a reference, and the brief's note asks for it. It is checked against the wrestling
   render (a grey tee, not this one) and the gala render (dark tailoring, no tee at all).
   Both should fail fidelity.
