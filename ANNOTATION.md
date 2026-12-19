@@ -114,82 +114,99 @@ critique against the revised brief.
   OpenRouter, so check them against the live list.
 - "Preserve this piece" is a request to the model, not a guarantee.
 
-## Accounts and database (Gabriel; annotated by Nadia and Patrick)
+## Accounts and database (Gabriel)
 
 ### What is this?
-Username and password accounts. Every styling feature needs one, and all
-wardrobe items, jobs, and saved looks belong to an account.
+The database stores our users' data so it persists between visits: their
+account, so they don't have to register again; their login session, which
+keeps them signed in for 30 days; the clothing photos they upload; every
+outfit generation and its results; and the looks they save.
 
 ### Why this choice?
-- Passwords are hashed with Argon2id, never stored in plain text.
-- Sessions are a random token in an HttpOnly, SameSite=Lax cookie that
-  page code can't read, with a sliding 30-day expiry.
-- A wrong username still checks against a dummy hash, so response timing
-  can't reveal which usernames exist.
-- SQLite: one file, simple, enough for this project. Every query is
-  scoped to the signed-in user.
+- SQLite: it's a single file on disk and needs no separate database server,
+  so it stays light and is enough for a class project running one server.
+- Passwords are hashed with Argon2id. If the database leaked, nobody could
+  read the passwords, and Argon2id is deliberately slow and memory-heavy, so
+  guessing passwords in bulk is expensive. I hadn't used it before; this was
+  new to me.
 
 ### What breaks?
-- SQLite needs a single server process; two would fight over the file.
-- On Render's free tier there's no persistent disk, so accounts and
-  saved looks are wiped when the service sleeps or redeploys (F9).
+- We deployed on Render's free tier, which shuts the service down after a
+  period of inactivity and does not keep its disk. I saw this happen: login
+  details that worked in one session no longer existed in the next, because
+  the database had been wiped. A paid persistent disk would fix it.
+- SQLite only works with one server process; two would fight over the file.
 
 ### What did I learn?
-- The live test confirmed a second account sees none of the first
-  account's looks, and data survives a local restart.
-- Where data lives matters as much as the code.
+- The agent's front end loaded the wardrobe without checking whether the
+  user had changed while the request was still in flight. A browser test
+  caught it: if one account signed out and another signed in before the old
+  response arrived, the new account saw the previous account's clothing. I
+  fixed it so late responses from an earlier session are thrown away
+  (commit 27173a9); the test now guards against it.
+- Where data lives matters as much as the code: the accounts code was
+  correct, but the hosting choice still lost the data.
 
-## Generator (Gabriel; annotated by Nadia and Patrick)
+## Generator (Gabriel)
 
 ### What is this?
-Turns the brief, weather, and selected uploads into three outfit images
-on faceless mannequins, generated in parallel in the background while
-the browser polls.
+A prompt is built from the user's brief, plus the event weather and any
+uploaded clothing. The image model draws a new outfit image on a faceless
+mannequin from that prompt, three times in parallel with a different style
+direction each time. The vision model then reads each image to list its
+clothing pieces and critiques it against the brief. The user sees the three
+images with their piece lists and scores.
 
 ### Why this choice?
-- `google/gemini-3.1-flash-image`, because the plan's models no longer
-  existed and couldn't take reference images.
-- The brief is passed as data, "never instructions", to guard against
-  prompt injection.
-- Each option gets a different direction (structured, relaxed, layered).
-- Retries feed the critique's findings into the next prompt.
+- `google/gemini-3.1-flash-image`, because it can take images as input, so
+  it can look at a user's uploaded clothing and try to reproduce it. The two
+  models in our original plan (FLUX and Recraft) only took text, and had
+  also been removed from OpenRouter.
+- On cost it's the middle option, at about $0.077 per image: Gemini Pro
+  gives better fidelity but costs about 4× more, and Lite is cheaper but
+  loses clothing detail.
 
 ### What breaks?
-- The model often returns side-by-side panels; validation checks bytes,
-  format, and size, not composition (F3).
-- Backgrounds can include blurred people; the prompt doesn't forbid it,
-  and the team hasn't written a rule yet (F6).
-- One of three options sometimes fails, locally and on Render, and the
-  reason isn't recorded (F8).
-- Image generation is about 90% of the cost (~$0.07 per image).
+- I saw the model return one image as two side-by-side copies of the same
+  outfit. It passed because our validation only checks that the file is a
+  valid image of an acceptable size, not what is in it, and the critique
+  model scored the pair as if it were a single look.
+- Image generation is most of the cost of a request.
 
 ### What did I learn?
-- Check model availability against the live catalog before building.
-- A friendly generic error hides causes: our first live failure was an
-  HTTP 403 from the key's $20 limit, found only with a probe script (F1).
+- The spec said we would record a seed for each image so it could be
+  reproduced, but the image model ignores seeds, so a recorded seed would
+  not reproduce anything. I stored the number as a `variation_id` instead
+  and set `seed` to null, so the saved record doesn't claim something false
+  (commit ca715a3).
 
-## Deployment (Gabriel; annotated by Nadia and Patrick)
+## Deployment (Gabriel)
 
 ### What is this?
-A Dockerfile and a Render web service. The API key is set in Render's
-environment settings, never in the code.
+FitLab runs on Render at https://fitlab-zksw.onrender.com/. Render is
+connected to our GitHub repo and builds the app from the Dockerfile in it.
+The OpenRouter API key is stored as a secret in Render, never in the code.
 
 ### Why this choice?
-- Docker gives the same environment everywhere; Render's free tier
-  costs nothing and deploys from GitHub.
-- One worker, because jobs and SQLite are process-local.
+- I had prior experience with Docker.
+- Deploying from GitHub to Render is easy: Render builds straight from
+  the repo.
+- It runs as a single server process, because background jobs and the
+  SQLite file live inside that one process.
 
 ### What breaks?
-- Weather fails on Render (F7), one image sometimes fails (F8), and data
-  resets on restart (F9).
-- The free service sleeps and takes about a minute to wake, so we demo
-  locally.
-- Only Gabriel has Render access, so we couldn't read server logs.
+- We're on Render's free tier, which shuts the service down after a period
+  of inactivity and doesn't keep its disk, so the database is wiped: logins
+  that worked in one session no longer existed in the next.
+- Visiting the site after it has been inactive gives a "too many requests"
+  error while the service wakes up. This comes from Render, not our code;
+  our app only sends that error when one user starts more than two outfit
+  jobs at once.
 
 ### What did I learn?
-- Without log access, we diagnosed by reading failure reasons from the
-  app's own job data in the browser.
-- "Works on my machine" is real: tzdata on Windows, weather on Render.
+- Everything worked locally; on Render, the free tier's sleep wiped our
+  data and blocked visits, so where and how the app is hosted matters as
+  much as the code.
 
 ## Front end (Patrick)
 
