@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # Keep direct pytest invocation working without packaging the application.
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-import db  # noqa: E402 (needs ROOT on sys.path)
-from app import COOKIE, create_app, hasher  # noqa: E402
+import db
+from app import COOKIE, create_app, hasher
 
 CREDS = {'username': 'test-user', 'password': 'correct-horse-1'}
 

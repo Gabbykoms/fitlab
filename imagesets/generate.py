@@ -49,7 +49,7 @@ def main() -> None:
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
         sys.exit("OPENROUTER_API_KEY is not set; image generation is a billed call. Nothing generated.")
-    from openrouter import OpenRouter          # imported here so the no-key path never needs it
+    from openrouter import OpenRouter  # imported here so the no-key path never needs it
 
     prompts = json.loads(args.prompts.read_text())
     if args.only:
@@ -63,7 +63,7 @@ def main() -> None:
         started = time.time()
         try:
             result = generate_one(client, args.model, prompt["prompt"], prompt["seed"], args.aspect_ratio)
-        except Exception as exc:                    # any SDK or network error: keep what was already generated
+        except Exception as exc:  # noqa: BLE001 - any SDK or network error: keep what was already generated
             write_manifest(args.out, entries)
             status = getattr(exc, "status_code", None)  # never print the error body (CLAUDE.md)
             sys.exit(f"{prompt['name']}: image request failed ({type(exc).__name__}"

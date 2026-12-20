@@ -637,28 +637,79 @@ Use the project `.venv` interpreter. Requires no API key.
 
 ---
 
-## Pending — not yet runnable
+## Vision critique evaluation: cheap vs strong (`eval.py --cases`)
 
-The eval entry is recorded here so this ledger is honest about what has
-not been verified. It is filled in when the underlying component exists.
+**Run:** 2026-12-18 09:25 EST, branch `fixes/tp1-feedback` at `8f4642d`, run by Patrick.
 
-### Pending — vision critique evaluation (`eval.py`)
+```
+python eval.py --cases evidence/critique-eval/cases.json --output evidence/critique-eval/results.json
+Wrote 16 critiques. Compare against human judgments and reconcile cost with provider billing.
+```
 
-`eval.py` is the one billed script in the project (spec.md Section 6,
-"Testing strategy"). It runs the same set of generated outfits through
-both the cheap critique model (`xiaomi/mimo-v2.6-flash`) and the
-strong critique model (`minimax/minimax-m3`), and records per-model
-agreement, mismatch-detection agreement, retry-trigger agreement,
-latency, and cost into this file.
+Wall time 4 min 13 s. Full critiques are in `evidence/critique-eval/results.json`. The
+live-app critiques for the same images are in `evidence/critique-eval/live-critiques.json`. The images
+(copied from the git-ignored `renders/` and `uploads/`) are in `evidence/critique-eval/images/`.
 
-**Status: pending.** The evaluation requires generated outfit images
-to critique. Images now exist — the live smoke test above produced
-three outfits and a remix — but none of them exercises the two
-dimensions the cheap-vs-strong comparison is meant to evaluate: the
-live run had no wardrobe uploads, so `upload_fidelity` was `null`
-throughout, and no option crossed the retry threshold, so the retry
-loop never ran. The browser check does not help either: it drives the
-front end against the fake outfits in `dev_server.py`, and the eval
-needs real generated images. The entry will appear here once a set of
-cases with uploads and a retry-triggering brief has been generated and
-passed to `eval.py` as a case file.
+**Fixed before the run.** `eval.py --cases` did not pass the requirements that
+`services.py` derives from the brief, so the critics in the eval were not asked what
+the app's critic is asked. Test first (`a02242d`), then the fix (`8f4642d`): both critics
+now get `derive_requirements(brief)`, and each result carries its case name.
+
+**Cases (8 images, each critiqued by both models).** The cases come from the local app database,
+so each one has the real brief and the real Open-Meteo weather it was generated with.
+
+- **Retry-triggering briefs (4).** These are the final images of options where the live
+  critic recommended a retry: two from the "Football game" brief (one of them exhausted
+  its retries) and two from the "Wrestling match" brief. Each went through 3 attempts.
+- **First-try passes (2).** These are controls: one more wrestling option, and one "science gala" option.
+- **Upload fidelity (2).** The uploaded navy "Fairfield Wrestling" tee
+  is given as a reference, and the brief's note asks for it. It is checked against the wrestling
+  render (a grey tee, not this one) and the gala render (dark tailoring, no tee at all).
+  Both should fail fidelity.
+
+| Case | mimo-v2.6-flash (cheap) overall / fidelity / retry | minimax-m3 (strong) overall / fidelity / retry |
+|---|---|---|
+| football-opt0-retried | 83 / n.a. / no | 76 / n.a. / no |
+| football-opt2-exhausted | 87 / n.a. / **yes** | 83 / n.a. / **yes** |
+| wrestling-opt0-retried | 72 / n.a. / no | 74 / n.a. / **yes** |
+| wrestling-opt2-retried | 77 / n.a. / no | 72 / n.a. / **yes** |
+| wrestling-opt1-first-try | 80 / n.a. / no | 51 / n.a. / **yes** |
+| gala-opt2-first-try | 88 / n.a. / no | 86 / n.a. / no |
+| upload: tee vs wrestling render | 67 / **45** / **yes** | 65 / **18** / **yes** |
+| upload: tee vs gala render | 84 / **95** / yes | 66 / **10** / **yes** |
+
+| Measure | Result |
+|---|---|
+| Retry-trigger agreement | 5 of 8 cases. In all three disagreements, the strong model asks for a retry and the cheap one does not |
+| Overall-score gap | Mean absolute difference 8.6 points. Largest 29 (wrestling-opt1) |
+| Mismatch detection | Both flagged a critical `MISSING_EXPECTED_PIECE` on the tee-vs-wrestling case. Only minimax raised `UPLOAD_FIDELITY_BREACH` |
+| Cost (from each response's `usage.cost_usd`) | mimo $0.00775 for 8 critiques (about $0.001 each). minimax $0.01577 (about $0.002 each). Run total **$0.0235** |
+| Latency (median) | mimo 4.5 s. minimax 19.6 s, with one call at 68.6 s |
+
+**What the run shows.**
+
+1. **The cheap critic missed an upload-fidelity failure a person sees at a glance.** For
+   the tee checked against the gala render, mimo scored fidelity **95** and said the reference
+   was honoured. The image is a dark tailored suit with no tee. minimax scored it 10
+   and raised a critical breach. mimo still recommended a retry, but only for formality,
+   so the retry would not have targeted the real problem. Upload fidelity is the
+   check the cheap model is least reliable on.
+2. **The strong critic is not simply "right".** On wrestling-opt1, minimax gave occasion
+   a 20 and asked for a retry because there was "no singlet, wrestling shoes, compression gear". It
+   read "Wrestling match" as competing. The brief is for a spectator ("Clean,
+   comfortable, steeze, young"), and mimo's reading (an outfit for watching a match) is the
+   better one. Two of the three retry disagreements come from this kind of literal reading of
+   the occasion. Neither model is ground truth. We checked these two cases by eye.
+3. **The same model does not give the same score twice.** On the four retry-triggering images,
+   a fresh mimo run differs from the live app's mimo score by 1, 5, 8 and 2 points. The retry
+   decision did not flip on any of them, but wrestling-opt0 moved from 80 to 72. Scores within about 8 points of the 70 threshold should be treated as noise.
+
+**Decision.** mimo-v2.6-flash stays the default critic. It is 2× cheaper and about 4× faster,
+and its occasion readings match our briefs. The specific weakness is upload fidelity.
+When references are supplied, we route the fidelity judgement to minimax-m3 (spec.md 3.5, the
+escalation path). This is recorded as the next change. It is **not** implemented on this branch.
+
+**Not covered.** There are no hand-labelled ground-truth scores (only the two disputed cases were
+checked by eye). There is no positive upload case: no render in the database was
+generated from an upload, so we only show that the critics catch a fidelity failure, not that they
+pass a faithful one. And there is one run per model, so we did not measure how much scores vary between runs.

@@ -1,0 +1,1023 @@
+[
+  {
+    "case": 0,
+    "name": "football-opt0-retried",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "xiaomi/mimo-v2.6-flash",
+      "scores": {
+        "occasion": 84,
+        "aesthetic": 82,
+        "styling": 78,
+        "weather": 88,
+        "upload_fidelity": null
+      },
+      "summary": "The layered outfit with puffer vest, beanie, cargo skirt over leggings and sneakers reads as sporty streetwear suitable for a November football game, with warmth appropriate for ~48-52F overcast conditions. The skirt-over-legging combination and sneakers carry a feminine, youthful steeze. Layering appears sufficient for the cool weather, though fabric warmth and waterproofing cannot be confirmed from the image.",
+      "matches": [
+        "Layered sporty look (puffer vest, beanie, cargo skirt, leggings, sneakers) fits football game occasion",
+        "Sporty aesthetic via technical outerwear, crossbody bag and sneakers",
+        "Skirt over leggings styling reads feminine",
+        "Light layering (vest, knit, beanie) aligns with 51.8F overcast advisory",
+        "Clean, young, comfortable streetwear feel honored"
+      ],
+      "mismatches": [],
+      "uncertainty": [
+        "Fabric warmth, insulation and waterproofing are not determinable from the image",
+        "Brand of any garment is not visible",
+        "Whether layers are sufficient beyond the advisory cannot be confirmed from a single photo"
+      ],
+      "checks": {
+        "ok": true,
+        "problems": [],
+        "unmet": [],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": false,
+      "retry_recommended": false,
+      "retry_reason": "",
+      "overall": 83,
+      "usage": {
+        "prompt_tokens": 1909,
+        "completion_tokens": 526,
+        "cost_usd": 0.00081543
+      },
+      "latency_ms": 6239
+    }
+  },
+  {
+    "case": 0,
+    "name": "football-opt0-retried",
+    "model": "minimax/minimax-m3",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "minimax/minimax-m3",
+      "scores": {
+        "occasion": 68,
+        "aesthetic": 82,
+        "styling": 78,
+        "weather": 82,
+        "upload_fidelity": null
+      },
+      "summary": "A coordinated navy athleisure look featuring a cropped puffer jacket, gray beanie, crossbody sling, cargo-pocket mini skort, leggings, crew socks, and chunky navy/white sneakers. Reads strongly sporty and feminine via the skort+leggings pairing, with weather-appropriate mid-weight layering for a 52\u00b0F overcast Chicago afternoon. Lacks team-color or jersey cues typical of a true game-day outfit, which keeps the occasion fit modest.",
+      "matches": [
+        "Cohesive all-navy palette delivers the 'clean, steeze, young' note",
+        "Cropped puffer + beanie + crossbody bag read clearly sporty",
+        "Mini skort over leggings keeps the silhouette feminine and on-trend",
+        "Mid-weight puffer and full-leg coverage suit the 51.8\u00b0F overcast conditions"
+      ],
+      "mismatches": [
+        {
+          "code": "WRONG_OCCASION",
+          "severity": "minor",
+          "affected_pieces": [
+            "top",
+            "skort",
+            "sneakers"
+          ],
+          "explanation": "No team colors, jersey, or graphic tee typically associated with spectating a football game; outfit is generic sporty rather than game-specific."
+        }
+      ],
+      "uncertainty": [
+        "Exact fabric composition and insulation weight of the puffer not verifiable",
+        "Whether the sneakers are weather-resistant cannot be confirmed visually",
+        "Brand labels not visible"
+      ],
+      "checks": {
+        "ok": true,
+        "problems": [],
+        "unmet": [],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": false,
+      "retry_recommended": false,
+      "retry_reason": "",
+      "overall": 76,
+      "usage": {
+        "prompt_tokens": 1518,
+        "completion_tokens": 2078,
+        "cost_usd": 0.00234402
+      },
+      "latency_ms": 68604
+    }
+  },
+  {
+    "case": 1,
+    "name": "football-opt2-exhausted",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "xiaomi/mimo-v2.6-flash",
+      "scores": {
+        "occasion": 92,
+        "aesthetic": 90,
+        "styling": 74,
+        "weather": 88,
+        "upload_fidelity": null
+      },
+      "summary": "Layered streetwear (Chicago jersey, orange jacket, green beanie, cargos, sneakers) against a stadium crowd backdrop fits a football game and the sporty/clean/young note. Gender-neutral menswear leans masculine rather than feminine, and warmth properties of the fabrics are unverifiable.",
+      "matches": [
+        "Stadium crowd backdrop and casual layered streetwear suit an NFL game",
+        "Jersey, cargos, sneakers and beanie deliver a cohesive sporty look",
+        "Clean color blocking (green/orange/olive) reads young with contemporary steeze",
+        "Heavy layering reads appropriate for 47\u00b0F feels-like overcast conditions"
+      ],
+      "mismatches": [
+        {
+          "code": "STYLING_PREFERENCE_MISMATCH",
+          "severity": "major",
+          "affected_pieces": [
+            "jersey",
+            "cargo pants",
+            "jacket"
+          ],
+          "explanation": "The styling is gender-neutral to masculine (oversized men's cut jersey, men's cargo pants, men's jacket); nothing in the silhouette or garment selection signals a feminine styling preference."
+        }
+      ],
+      "uncertainty": [
+        "Whether fabrics are waterproof or how warm they are cannot be determined from the image",
+        "No brand marks are legible on the garments",
+        "Mannequin presentation makes fit on a person unverifiable"
+      ],
+      "checks": {
+        "ok": false,
+        "problems": [
+          "1 requirement(s) reported unmet"
+        ],
+        "unmet": [
+          "the styling preference is feminine"
+        ],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": false,
+      "retry_recommended": true,
+      "retry_reason": "one major mismatch: STYLING_PREFERENCE_MISMATCH",
+      "overall": 87,
+      "usage": {
+        "prompt_tokens": 1909,
+        "completion_tokens": 565,
+        "cost_usd": 0.00082635
+      },
+      "latency_ms": 4140
+    }
+  },
+  {
+    "case": 1,
+    "name": "football-opt2-exhausted",
+    "model": "minimax/minimax-m3",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "minimax/minimax-m3",
+      "scores": {
+        "occasion": 92,
+        "aesthetic": 88,
+        "styling": 60,
+        "weather": 86,
+        "upload_fidelity": null
+      },
+      "summary": "The outfit strongly fits a football game occasion with a CHICAGO jersey and stadium-ready layered look. Sporty aesthetic is clear via the jersey, crossbody bag, cargo joggers, and chunky sneakers. However, the styling leans unisex/masculine rather than feminine\u2014the boxy oversized puffer, utilitarian olive cargo pants, and overall silhouette override the softer touches from the knit scarf and beanie.",
+      "matches": [
+        "Green CHICAGO jersey directly signals a Chicago football game",
+        "Stadium concourse setting reinforces game-day context",
+        "Puffer jacket + beanie + scarf layering matches the mid-weight jacket advice for ~52\u00b0F",
+        "Crossbody bag, chunky sneakers, and joggers deliver a clear sporty aesthetic",
+        "Loose, layered pieces read as comfortable and youthful with steeze"
+      ],
+      "mismatches": [
+        {
+          "code": "STYLING_PREFERENCE_MISMATCH",
+          "severity": "major",
+          "affected_pieces": [
+            "olive cargo joggers",
+            "orange puffer jacket",
+            "green jersey"
+          ],
+          "explanation": "Requested feminine styling but the silhouette is boxy and utilitarian\u2014oversized puffer and loose cargo pants skew masculine/unisex rather than feminine."
+        }
+      ],
+      "uncertainty": [
+        "Whether the jersey is officially branded (no visible logos readable) and exact team affiliation beyond 'CHICAGO' text",
+        "Exact fabric warmth of the puffer; mid-weight vs heavy not fully determinable from pixels",
+        "Waterproofing of the outer jacket cannot be assessed from the image"
+      ],
+      "checks": {
+        "ok": false,
+        "problems": [
+          "1 requirement(s) reported unmet"
+        ],
+        "unmet": [
+          "the styling preference is feminine"
+        ],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": false,
+      "retry_recommended": true,
+      "retry_reason": "one major mismatch: STYLING_PREFERENCE_MISMATCH",
+      "overall": 83,
+      "usage": {
+        "prompt_tokens": 1518,
+        "completion_tokens": 1534,
+        "cost_usd": 0.00182178
+      },
+      "latency_ms": 40881
+    }
+  },
+  {
+    "case": 2,
+    "name": "wrestling-opt0-retried",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "xiaomi/mimo-v2.6-flash",
+      "scores": {
+        "occasion": 65,
+        "aesthetic": 75,
+        "styling": 70,
+        "weather": 85,
+        "upload_fidelity": null
+      },
+      "summary": "The outfit is a sporty, masculine short-sleeve tee and shorts combo in dark grey with a belt and boots, which reads as young and sporty but not particularly clean or steezy. The construction shows some pixel artifacts around the waist and socks, and the boots lean more rugged than athletic. It suits a casual sporty aesthetic at a wrestling match, though not perfectly.",
+      "matches": [
+        "Masculine-cut short-sleeve tee and knee-length shorts",
+        "Sporty dark color palette",
+        "Weather-appropriate light, breathable short-sleeve layers for 78.6F clear conditions"
+      ],
+      "mismatches": [
+        {
+          "code": "AESTHETIC_MISMATCH",
+          "severity": "minor",
+          "affected_pieces": [
+            "boots",
+            "belt"
+          ],
+          "explanation": "Lace-up work-style boots and a chunky belt read more rugged/outdoor than sporty or steezy, which undercuts the requested sporty aesthetic."
+        },
+        {
+          "code": "STYLING_PREFERENCE_MISMATCH",
+          "severity": "minor",
+          "affected_pieces": [
+            "shorts",
+            "socks"
+          ],
+          "explanation": "The belt over shorts and mismatched socks produce a slightly cluttered look rather than the clean, steezy presentation the user asked for."
+        }
+      ],
+      "uncertainty": [
+        "Fabric warmth, waterproofing, and brand are not determinable from the image and are not asserted."
+      ],
+      "checks": {
+        "ok": false,
+        "problems": [
+          "1 requirement(s) reported unmet"
+        ],
+        "unmet": [
+          "the user's note is honoured: Clean, comfortable, steeze, young"
+        ],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": false,
+      "retry_recommended": false,
+      "retry_reason": "",
+      "overall": 72,
+      "usage": {
+        "prompt_tokens": 1911,
+        "completion_tokens": 599,
+        "cost_usd": 0.00083657
+      },
+      "latency_ms": 2751
+    }
+  },
+  {
+    "case": 2,
+    "name": "wrestling-opt0-retried",
+    "model": "minimax/minimax-m3",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "minimax/minimax-m3",
+      "scores": {
+        "occasion": 55,
+        "aesthetic": 88,
+        "styling": 78,
+        "weather": 85,
+        "upload_fidelity": null
+      },
+      "summary": "The outfit reads strongly sporty with a charcoal paneled athletic tee, matching mid-thigh shorts, compression underlayer, crew socks and high-top sneakers. It feels clean, comfortable and youthful, and the warm Fairfield weather is well served by short sleeves and shorts. However, high-top basketball-style sneakers and a generic t-shirt are not appropriate wrestling-match attire; wrestling calls for a singlet or rash guard with wrestling shoes, so the occasion fit is weak.",
+      "matches": [
+        "Charcoal athletic tee with geometric chest paneling reads sporty and clean",
+        "Loose athletic shorts over compression shorts suggest wrestling training familiarity",
+        "Short sleeves and shorts suit 78.6\u00b0F clear weather",
+        "Minimalist, belt-detailed styling and short short cut read masculine",
+        "Crisp color palette and sleek silhouette convey steeze and a young vibe"
+      ],
+      "mismatches": [
+        {
+          "code": "WRONG_FORMALITY",
+          "severity": "major",
+          "affected_pieces": [
+            "sneakers",
+            "top"
+          ],
+          "explanation": "High-top basketball sneakers and a loose t-shirt are not wrestling-competition attire; wrestling requires a singlet/rash guard and low-cut wrestling shoes."
+        },
+        {
+          "code": "MISSING_EXPECTED_PIECE",
+          "severity": "major",
+          "affected_pieces": [
+            "wrestling shoes",
+            "singlet or rash guard"
+          ],
+          "explanation": "No singlet, rash guard, or wrestling-specific footwear visible; only generic athleisure pieces."
+        }
+      ],
+      "uncertainty": [
+        "Whether the outfit is meant for the mat or for off-mat/event-spectator wear",
+        "Fabric performance properties (moisture-wicking, stretch) cannot be confirmed visually"
+      ],
+      "checks": {
+        "ok": false,
+        "problems": [
+          "1 requirement(s) reported unmet"
+        ],
+        "unmet": [
+          "the outfit suits the occasion: Wrestling match"
+        ],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": false,
+      "retry_recommended": true,
+      "retry_reason": "one major mismatch: WRONG_FORMALITY",
+      "overall": 74,
+      "usage": {
+        "prompt_tokens": 1520,
+        "completion_tokens": 1464,
+        "cost_usd": 0.00166288
+      },
+      "latency_ms": 18652
+    }
+  },
+  {
+    "case": 3,
+    "name": "wrestling-opt2-retried",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "xiaomi/mimo-v2.6-flash",
+      "scores": {
+        "occasion": 72,
+        "aesthetic": 75,
+        "styling": 82,
+        "weather": 85,
+        "upload_fidelity": null
+      },
+      "summary": "The outfit is casual and sporty-adjacent with sneakers and a light vest, fitting the warm, clear weather, though the cargo-style trousers lean more streetwear than typical athletic wear for a spectator at a wrestling match. The overall look is clean, masculine, and youthful, hitting the 'steeze' note reasonably well. It is plausible as a spectator outfit but could be more explicitly athletic.",
+      "matches": [
+        "Sporty/sneaker-based look reads athletic and youthful",
+        "Lightweight sleeveless layers suit the 78.6F clear weather",
+        "Masculine, clean silhouette with a relaxed modern vibe"
+      ],
+      "mismatches": [
+        {
+          "code": "STYLING_PREFERENCE_MISMATCH",
+          "severity": "minor",
+          "affected_pieces": [
+            "trousers"
+          ],
+          "explanation": "Cargo/olive utility trousers skew streetwear rather than the sporty/athletic register typically expected for a wrestling match spectator outfit."
+        },
+        {
+          "code": "WRONG_OCCASION",
+          "severity": "minor",
+          "affected_pieces": [
+            "trousers",
+            "vest"
+          ],
+          "explanation": "Outfit reads as casual streetwear; nothing is distinctly athletic or sportswear-specific for a wrestling match context."
+        }
+      ],
+      "uncertainty": [
+        "Fabric warmth, waterproofing, and brand properties are not visible in the image and cannot be asserted",
+        "Whether the reference garments were uploaded is unknown, so upload fidelity is not assessed"
+      ],
+      "checks": {
+        "ok": true,
+        "problems": [],
+        "unmet": [],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": false,
+      "retry_recommended": false,
+      "retry_reason": "",
+      "overall": 77,
+      "usage": {
+        "prompt_tokens": 1911,
+        "completion_tokens": 607,
+        "cost_usd": 0.00083881
+      },
+      "latency_ms": 4561
+    }
+  },
+  {
+    "case": 3,
+    "name": "wrestling-opt2-retried",
+    "model": "minimax/minimax-m3",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "minimax/minimax-m3",
+      "scores": {
+        "occasion": 55,
+        "aesthetic": 82,
+        "styling": 78,
+        "weather": 80,
+        "upload_fidelity": null
+      },
+      "summary": "The outfit reads as athleisure: a navy quilted sleeveless vest over a dark fitted top, olive tapered joggers, and white sneakers. It is clearly sporty, masculine, clean, and comfortable, suiting warm weather, but it lacks wrestling-specific elements (singlet, compression shorts, wrestling shoes/boots) and functions more as generic gym-to-street wear than wrestler attire.",
+      "matches": [
+        "Sleeveless vest and joggers deliver a clear sporty/athleisure aesthetic",
+        "Tapered joggers, watch, and squared silhouette read masculine",
+        "Neutral palette (navy, charcoal, olive, white) is clean and uncluttered",
+        "Lightweight breathable pieces align with 78\u00b0F clear conditions"
+      ],
+      "mismatches": [
+        {
+          "code": "WRONG_OCCASION",
+          "severity": "major",
+          "affected_pieces": [
+            "navy sleeveless vest",
+            "olive joggers",
+            "dark fitted top",
+            "white sneakers"
+          ],
+          "explanation": "Wrestling typically calls for a singlet, compression shorts/gear, or wrestling shoes. This is general athleisure, not wrestling-specific attire."
+        }
+      ],
+      "uncertainty": [
+        "Whether 'wrestling match' implies participation or spectating; outfit fits casual fan event but not mat-ready",
+        "Fabric properties (stretch, moisture-wicking, weight) not visually verifiable"
+      ],
+      "checks": {
+        "ok": false,
+        "problems": [
+          "1 requirement(s) reported unmet"
+        ],
+        "unmet": [
+          "the outfit suits the occasion: Wrestling match"
+        ],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": false,
+      "retry_recommended": true,
+      "retry_reason": "one major mismatch: WRONG_OCCASION",
+      "overall": 72,
+      "usage": {
+        "prompt_tokens": 1520,
+        "completion_tokens": 1815,
+        "cost_usd": 0.002092
+      },
+      "latency_ms": 14431
+    }
+  },
+  {
+    "case": 4,
+    "name": "wrestling-opt1-first-try",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "xiaomi/mimo-v2.6-flash",
+      "scores": {
+        "occasion": 78,
+        "aesthetic": 82,
+        "styling": 80,
+        "weather": 82,
+        "upload_fidelity": null
+      },
+      "summary": "The sporty orange sweatshirt, cargo shorts, sneakers and crossbody sling give a clean, youthful athletic look that reads masculine and fits a casual spectator outfit for a wrestling match. Layering looks light and breathable, appropriate for clear 78\u00b0F weather, though a sweatshirt may be slightly warm for the temperature.",
+      "matches": [
+        "Sporty aesthetic via athletic sneakers, cargo shorts and sport sling bag",
+        "Masculine silhouette with cargo shorts, layered chains, cap and chunky sneakers",
+        "Clean, youthful streetwear styling with bright orange/navy color block",
+        "Weather-appropriate light layers for clear, warm conditions"
+      ],
+      "mismatches": [
+        {
+          "code": "AESTHETIC_MISMATCH",
+          "severity": "minor",
+          "affected_pieces": [
+            "sweatshirt"
+          ],
+          "explanation": "Long-sleeve sweatshirt may be slightly warm for 78.6\u00b0F clear weather, though light layering advice was given."
+        }
+      ],
+      "uncertainty": [
+        "Fabric warmth, breathability and brand are not determinable from the image",
+        "Whether the outfit is intended for competing vs spectating is not specified"
+      ],
+      "checks": {
+        "ok": true,
+        "problems": [],
+        "unmet": [],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": false,
+      "retry_recommended": false,
+      "retry_reason": "",
+      "overall": 80,
+      "usage": {
+        "prompt_tokens": 1911,
+        "completion_tokens": 519,
+        "cost_usd": 0.00057289
+      },
+      "latency_ms": 3200
+    }
+  },
+  {
+    "case": 4,
+    "name": "wrestling-opt1-first-try",
+    "model": "minimax/minimax-m3",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "minimax/minimax-m3",
+      "scores": {
+        "occasion": 20,
+        "aesthetic": 55,
+        "styling": 80,
+        "weather": 70,
+        "upload_fidelity": null
+      },
+      "summary": "The outfit is a clean, masculine athleisure look with an orange sweatshirt, navy cargo shorts, cap, crossbody bag and athletic sneakers. However, it is casual streetwear rather than wrestling attire \u2014 no singlet, wrestling shoes, compression gear or competition-ready pieces are present. Sporty and warm-weather notes are partially met, but the core wrestling-occasion requirement is not satisfied.",
+      "matches": [
+        "Masculine styling: cargo shorts, sweatshirt, cap and chain read clearly masculine",
+        "Clean and put-together appearance: well-coordinated color palette of orange/navy/white",
+        "Comfortable garment choice: loose sweatshirt and relaxed shorts are comfortable",
+        "Warm-weather compatible: shorts and breathable cotton sweatshirt suit ~78\u00b0F"
+      ],
+      "mismatches": [
+        {
+          "code": "WRONG_OCCASION",
+          "severity": "critical",
+          "affected_pieces": [
+            "sweatshirt",
+            "cargo shorts",
+            "crossbody bag",
+            "cap",
+            "chain necklace"
+          ],
+          "explanation": "A wrestling match requires athletic competition gear (singlet, wrestling shoes, compression shorts, mouthguard-ready layers). This is a casual streetwear/athleisure outfit unsuitable for actual wrestling participation."
+        },
+        {
+          "code": "EXTRA_UNEXPECTED_PIECE",
+          "severity": "minor",
+          "affected_pieces": [
+            "crossbody fanny pack",
+            "silver chain necklace"
+          ],
+          "explanation": "Fashion accessories like a crossbody bag and chain necklace are not typical for wrestling competition and lean streetwear rather than sport-athletic."
+        },
+        {
+          "code": "AESTHETIC_MISMATCH",
+          "severity": "minor",
+          "affected_pieces": [
+            "crossbody bag",
+            "chain necklace",
+            "cargo shorts"
+          ],
+          "explanation": "Brief requested a sporty aesthetic, but styling reads more athleisure-streetwear than functional sport, due to the bag, necklace and cargo pocket styling."
+        }
+      ],
+      "uncertainty": [
+        "Could 'wrestling match' be interpreted as a spectator event (e.g., WWE-style), in which case this casual outfit would be more acceptable",
+        "Fabric weight and breathability of the sweatshirt cannot be confirmed from pixels"
+      ],
+      "checks": {
+        "ok": false,
+        "problems": [
+          "2 requirement(s) reported unmet"
+        ],
+        "unmet": [
+          "the outfit suits the occasion: Wrestling match",
+          "the outfit matches the requested aesthetic: Sporty"
+        ],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": false,
+      "retry_recommended": true,
+      "retry_reason": "overall 51 is below the 70 threshold",
+      "overall": 51,
+      "usage": {
+        "prompt_tokens": 1520,
+        "completion_tokens": 1712,
+        "cost_usd": 0.00190096
+      },
+      "latency_ms": 19599
+    }
+  },
+  {
+    "case": 5,
+    "name": "gala-opt2-first-try",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "xiaomi/mimo-v2.6-flash",
+      "scores": {
+        "occasion": 85,
+        "aesthetic": 90,
+        "styling": 90,
+        "weather": 85,
+        "upload_fidelity": null
+      },
+      "summary": "The outfit is a smart, layered monochromatic ensemble of dark textures, suited to an evening gala. It effectively balances the 'fancy, rich, smart' aesthetic with a gender-neutral silhouette while carefully incorporating the requested gold pin and sunglasses without relying on bright colors.",
+      "matches": [
+        "The combination of a structured coat, tailored blazer, and ribbed turtleneck creates a sophisticated, rich aesthetic.",
+        "The gold atomic-style pin is prominent on the lapel, and dark sunglasses are worn, fulfilling the specific accessory notes.",
+        "The outfit utilizes a dark, muted palette, adhering to the instruction to avoid bright colors.",
+        "The unisex nature is addressed through the oversized, tailored silhouettes and neutral color scheme."
+      ],
+      "mismatches": [],
+      "uncertainty": [
+        "Fabric warmth, waterproofing, and brand details are not determinable from the image.",
+        "The overall formality level is inferred solely from the visual styling of the tailored pieces."
+      ],
+      "checks": {
+        "ok": true,
+        "problems": [],
+        "unmet": [],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": false,
+      "retry_recommended": false,
+      "retry_reason": "",
+      "overall": 88,
+      "usage": {
+        "prompt_tokens": 1930,
+        "completion_tokens": 580,
+        "cost_usd": 0.0008379
+      },
+      "latency_ms": 4148
+    }
+  },
+  {
+    "case": 5,
+    "name": "gala-opt2-first-try",
+    "model": "minimax/minimax-m3",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "minimax/minimax-m3",
+      "scores": {
+        "occasion": 86,
+        "aesthetic": 84,
+        "styling": 85,
+        "weather": 88,
+        "upload_fidelity": null
+      },
+      "summary": "A sophisticated dark wool overcoat layered over a tailored charcoal suit and black ribbed turtleneck, accessorized with a gold atom-shaped pin and black sunglasses. The look reads as formal and gala-appropriate with a thoughtful science motif in the pin, and the heavy layering suits the November evening weather in Hartford. The chunky boots and structured tote lean unisex with a modern edge.",
+      "matches": [
+        "Dark monochromatic palette honors 'avoid bright colors' note",
+        "Gold atom/molecule-shaped pin clearly visible on lapel, fitting science gala",
+        "Black sunglasses worn as requested",
+        "Heavy wool overcoat plus ribbed turtleneck appropriate for 43\u201350\u00b0F evening",
+        "Wide-lapel tailored blazer reads as fancy and smart"
+      ],
+      "mismatches": [
+        {
+          "code": "STYLING_PREFERENCE_MISMATCH",
+          "severity": "minor",
+          "affected_pieces": [
+            "chunky black boots",
+            "black tote bag"
+          ],
+          "explanation": "Chunky combat-style boots and structured tote introduce a casual/utilitarian edge that slightly softens the gala formality, though it reinforces the unisex styling."
+        }
+      ],
+      "uncertainty": [
+        "Exact fabric composition of coat cannot be confirmed visually, though texture reads as wool or wool blend",
+        "Pin material appears gold-toned; whether solid gold or plated is not verifiable from pixels"
+      ],
+      "checks": {
+        "ok": true,
+        "problems": [],
+        "unmet": [],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": false,
+      "retry_recommended": false,
+      "retry_reason": "",
+      "overall": 86,
+      "usage": {
+        "prompt_tokens": 1538,
+        "completion_tokens": 1375,
+        "cost_usd": 0.00167374
+      },
+      "latency_ms": 20183
+    }
+  },
+  {
+    "case": 6,
+    "name": "upload-wrestling-tee-vs-wrestling-render",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "xiaomi/mimo-v2.6-flash",
+      "scores": {
+        "occasion": 70,
+        "aesthetic": 62,
+        "styling": 70,
+        "weather": 82,
+        "upload_fidelity": 45
+      },
+      "summary": "The generated look is a casual sporty outfit with shorts and sneakers suited to warm, clear weather, but it fails to use the user's uploaded navy Fairfield Wrestling tee (top appears dark grey with a different graphic) and leans techwear rather than clean young steeze.",
+      "matches": [
+        "Sporty aesthetic broadly present via athletic shorts and sneakers",
+        "Masculine styling on a male mannequin form",
+        "Light, breathable layers appropriate for 78.6F clear conditions",
+        "Casual youthful silhouette with shorts and high-top sneakers"
+      ],
+      "mismatches": [
+        {
+          "code": "MISSING_EXPECTED_PIECE",
+          "severity": "critical",
+          "affected_pieces": [
+            "top"
+          ],
+          "explanation": "The user's uploaded navy Fairfield Wrestling tee is not worn; the mannequin shows a dark grey/black tee with an unrelated angular graphic instead of the Fairfield Wrestling logo."
+        },
+        {
+          "code": "AESTHETIC_MISMATCH",
+          "severity": "minor",
+          "affected_pieces": [
+            "top",
+            "bottom"
+          ],
+          "explanation": "Outfit skews toward dark techwear/utilitarian styling rather than the requested clean, comfortable, steeze young look."
+        }
+      ],
+      "uncertainty": [
+        "Fabric warmth, waterproofing, and brand of generated garments are not discernible from the image.",
+        "Cannot confirm whether the generated top's material is breathable cotton or synthetic."
+      ],
+      "checks": {
+        "ok": false,
+        "problems": [
+          "2 requirement(s) reported unmet"
+        ],
+        "unmet": [
+          "the user's note is honoured: Clean, comfortable, steeze, young.",
+          "the user's note is honoured: Wear my uploaded navy Fairfield Wrestling tee."
+        ],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": true,
+      "retry_recommended": true,
+      "retry_reason": "overall 67 is below the 70 threshold",
+      "overall": 67,
+      "usage": {
+        "prompt_tokens": 3752,
+        "completion_tokens": 686,
+        "cost_usd": 0.00150528
+      },
+      "latency_ms": 4903
+    }
+  },
+  {
+    "case": 6,
+    "name": "upload-wrestling-tee-vs-wrestling-render",
+    "model": "minimax/minimax-m3",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "minimax/minimax-m3",
+      "scores": {
+        "occasion": 58,
+        "aesthetic": 78,
+        "styling": 72,
+        "weather": 78,
+        "upload_fidelity": 18
+      },
+      "summary": "The outfit reads as athletic/sporty with wrestling-style high-top shoes, athletic shorts over compression shorts, and crew socks \u2014 appropriate gear for a wrestling match setting. However, the uploaded navy Fairfield Wrestling tee (the user's explicit reference piece) was not used; it was replaced with a plain dark-gray athletic shirt with no team graphics, which is a critical fidelity and styling issue.",
+      "matches": [
+        "Athletic shorts layered over black compression shorts suit wrestling context",
+        "High-top athletic shoes read as wrestling/boxing footwear",
+        "Overall palette and silhouette are sporty and clean",
+        "Lightweight, breathable layers suit the warm 78.6\u00b0F clear weather"
+      ],
+      "mismatches": [
+        {
+          "code": "MISSING_EXPECTED_PIECE",
+          "severity": "critical",
+          "affected_pieces": [
+            "navy Fairfield Wrestling tee"
+          ],
+          "explanation": "User explicitly requested wearing the uploaded navy Fairfield Wrestling tee, but the generated top is a plain dark-gray athletic shirt with chevron accents \u2014 no navy color, no wrestling graphics, no team identity."
+        },
+        {
+          "code": "UPLOAD_FIDELITY_BREACH",
+          "severity": "critical",
+          "affected_pieces": [
+            "navy Fairfield Wrestling tee"
+          ],
+          "explanation": "The reference garment is a navy short-sleeve tee with yellow/white 'FAIRFIELD WRESTLING' wordmark and a two-wrestler silhouette graphic. The generated shirt is a different color, different cut, and contains none of the reference graphics."
+        }
+      ],
+      "uncertainty": [
+        "Whether a visible belt over athletic shorts was intentional or a styling artifact",
+        "Exact fabric weight and moisture-wicking properties not determinable from image",
+        "Shoe brand and model not identifiable"
+      ],
+      "checks": {
+        "ok": false,
+        "problems": [
+          "1 requirement(s) reported unmet"
+        ],
+        "unmet": [
+          "the user's note is honoured: Wear my uploaded navy Fairfield Wrestling tee."
+        ],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": true,
+      "retry_recommended": true,
+      "retry_reason": "overall 65 is below the 70 threshold",
+      "overall": 65,
+      "usage": {
+        "prompt_tokens": 2088,
+        "completion_tokens": 1626,
+        "cost_usd": 0.00201816
+      },
+      "latency_ms": 17910
+    }
+  },
+  {
+    "case": 7,
+    "name": "upload-wrestling-tee-vs-gala-render",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "xiaomi/mimo-v2.6-flash",
+      "scores": {
+        "occasion": 75,
+        "aesthetic": 85,
+        "styling": 90,
+        "weather": 85,
+        "upload_fidelity": 95
+      },
+      "summary": "The outfit delivers a 'fancy, rich, smart' aesthetic with layered tailoring, while successfully integrating the user's uploaded navy tee, which is visibly worn as the base layer. The unisex styling is appropriate for the November evening, and the science-themed brooch aligns with the gala context, though the casual tee creates a slight tension with the formal setting.",
+      "matches": [
+        "The user's uploaded navy Fairfield Wrestling tee is visibly worn as the innermost layer under the turtleneck and blazer.",
+        "The styling is unisex, featuring a model in non-binary, structured layering.",
+        "The aesthetic is fancy, rich, and smart, utilizing a textured turtleneck, structured blazer, and long overcoat.",
+        "A science-themed brooch (atom symbol) is pinned to the lapel, fitting the 'science gala' occasion.",
+        "The heavy layering (turtleneck, blazer, coat, boots) suits the 50.5\u00b0F / 43.6\u00b0F weather in Hartford on November 7."
+      ],
+      "mismatches": [
+        {
+          "code": "WRONG_FORMALITY",
+          "severity": "major",
+          "affected_pieces": [
+            "navy Fairfield Wrestling tee"
+          ],
+          "explanation": "The sports wrestling graphic tee is quite casual for a 'science gala' with a 'fancy, rich, smart' aesthetic; however, it is a mandatory user requirement, creating a direct conflict between the occasion/aesthetic brief and the note."
+        }
+      ],
+      "uncertainty": [
+        "The image is rendered in a stylized, grey-scale mannequin format, so color fidelity of the navy tee relies on the print graphics rather than actual dye.",
+        "Fabric properties such as waterproofing or specific material composition are not visible.",
+        "The brand of the outerwear and boots is not identifiable."
+      ],
+      "checks": {
+        "ok": true,
+        "problems": [],
+        "unmet": [],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": true,
+      "retry_recommended": true,
+      "retry_reason": "one major mismatch: WRONG_FORMALITY",
+      "overall": 84,
+      "usage": {
+        "prompt_tokens": 3757,
+        "completion_tokens": 840,
+        "cost_usd": 0.00151303
+      },
+      "latency_ms": 4454
+    }
+  },
+  {
+    "case": 7,
+    "name": "upload-wrestling-tee-vs-gala-render",
+    "model": "minimax/minimax-m3",
+    "critique": {
+      "schema_version": "1.0",
+      "attempt": 1,
+      "model": "minimax/minimax-m3",
+      "scores": {
+        "occasion": 65,
+        "aesthetic": 78,
+        "styling": 70,
+        "weather": 78,
+        "upload_fidelity": 10
+      },
+      "summary": "The look reads fancy and smart for a gala \u2014 a textured long overcoat, tailored blazer, black turtleneck, trousers, combat boots, tote, sunglasses, and a gold atom lapel pin that nods to the science theme. However, the user's explicit request to wear the uploaded navy Fairfield Wrestling tee is completely ignored: no tee, no navy, no wrestling graphic appear anywhere in the rendered outfit, breaking the personal-styling note and undermining upload fidelity.",
+      "matches": [
+        "Atom/science lapel pin directly references the science gala theme",
+        "Long tailored overcoat plus turtleneck and boots deliver a rich, smart aesthetic",
+        "Heavy coat and layered build suit the ~44\u00b0F feels-like November evening in Hartford",
+        "Silhouette is structurally unisex \u2014 straight coat, trousers, no gendered cuts"
+      ],
+      "mismatches": [
+        {
+          "code": "MISSING_EXPECTED_PIECE",
+          "severity": "critical",
+          "affected_pieces": [
+            "navy Fairfield Wrestling tee"
+          ],
+          "explanation": "The user's explicit note says to wear the uploaded navy Fairfield Wrestling tee. The render shows no tee at all \u2014 only a black turtleneck under the blazer \u2014 so the reference garment and its navy color and wrestling graphic are entirely absent."
+        },
+        {
+          "code": "UPLOAD_FIDELITY_BREACH",
+          "severity": "critical",
+          "affected_pieces": [
+            "navy Fairfield Wrestling tee"
+          ],
+          "explanation": "Uploaded reference is a short-sleeve navy tee with bold white-and-gold 'Fairfield Wrestling' wordmark and two-wrestler graphic. None of its color, cut, or graphic appears in the output."
+        },
+        {
+          "code": "STYLING_PREFERENCE_MISMATCH",
+          "severity": "minor",
+          "affected_pieces": [
+            "overall look"
+          ],
+          "explanation": "User asked for 'young' steeze; the all-black heavy overcoat and sunglasses read more brooding editorial than youthful."
+        }
+      ],
+      "uncertainty": [
+        "Exact fabric of the overcoat cannot be confirmed visually \u2014 only its textured wool-like appearance is visible",
+        "Brand of boots, bag, blazer, and sunglasses is not legible in the image",
+        "Whether the atom pin is an actual enamel pin or a printed graphic is not certain"
+      ],
+      "checks": {
+        "ok": false,
+        "problems": [
+          "2 requirement(s) reported unmet"
+        ],
+        "unmet": [
+          "the user's note is honoured: Clean, comfortable, steeze, young.",
+          "the user's note is honoured: Wear my uploaded navy Fairfield Wrestling tee."
+        ],
+        "missing": [],
+        "extra": []
+      },
+      "weather_assessed": true,
+      "upload_fidelity_assessed": true,
+      "retry_recommended": true,
+      "retry_reason": "overall 66 is below the 70 threshold",
+      "overall": 66,
+      "usage": {
+        "prompt_tokens": 2092,
+        "completion_tokens": 1870,
+        "cost_usd": 0.00225332
+      },
+      "latency_ms": 17773
+    }
+  }
+]
