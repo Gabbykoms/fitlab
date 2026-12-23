@@ -1287,3 +1287,10 @@ FitLab's critique (Section 7) asks one model for scores and trusts its structure
 - `ruff`: the linter the pre-push gate and `gate.yml` run (`ruff check .`). Listed so the gate installs it from `requirements.txt`.
 
 **Approved by:** Patrick Manswell, 2026-11-02, before any code: this section was committed in `a3b556e`, before the failing tests (`cbbd839`) and the implementation. Team approval is the review of the pull request that carries it.
+
+### 11.4 The aesthetics set and checks on every committed set (Gabriel, 2026-12-22)
+- **Set:** `imagesets/gabriel-aesthetics/`: one occasion (dinner out) in five aesthetics (minimalist, streetwear, preppy, vintage, boho), a placard naming each, seeds 701–705, aspect 1:1, `black-forest-labs/flux.2-klein-4b`, $0.070 for five. It tests FitLab's **aesthetic** input, which `patrick-occasions` (occasion) does not. Generated in Gabriel's Week 6 lab with the same manifest shape as `imagesets/generate.py`.
+- **Checks** (`tests/test_imagesets.py`, no key, reads files only): every set's `manifest.json` matches its `prompts.json` (names, prompt, seed, requirements, expected text), every image file exists, every entry records a model, an image media type and a cost greater than zero, each prompt has three or four requirements, and no seed is used by two sets. A new set is added to `SETS` in that file.
+- **Known results** (Gabriel's Week 6 `CHECKS.md`): `preppy` prints "PREPPY" twice (placard and the stand's base); MiniMax's checklist caught it, MiMo's did not, and the text read compared in code did. The "T" of MINIMALIST is malformed and both critics read it as clean. The same seed re-run gave the same picture and different JPEG bytes, so reproducibility is checked by what is in the image, not by a file hash.
+
+**Approved by:** Gabriel Koomson, 2026-12-22. Team approval is the review of the pull request that carries it.
