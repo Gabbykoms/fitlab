@@ -1,0 +1,92 @@
+[
+  {
+    "name": "minimalist",
+    "prompt": "Fashion catalog photograph of a faceless smooth grey display mannequin standing in a plain light-grey studio with no people, dressed for dinner out in a minimalist style: a black turtleneck, cream trousers and black loafers. Beside the mannequin, a small white placard on a stand reads \"MINIMALIST\" in bold black capital letters. No other text or logos anywhere in the image.",
+    "seed": 701,
+    "requirements": [
+      "There is a faceless display mannequin, not a real person",
+      "The only text in the image is on the placard",
+      "The mannequin wears a turtleneck",
+      "There is no visible pattern or logo on the clothing"
+    ],
+    "expected_text": "MINIMALIST",
+    "model": "black-forest-labs/flux.2-klein-4b",
+    "aspect_ratio": "1:1",
+    "file": "minimalist.png",
+    "media_type": "image/png",
+    "cost": 0.014,
+    "seconds": 17.2
+  },
+  {
+    "name": "streetwear",
+    "prompt": "Fashion catalog photograph of a faceless smooth grey display mannequin standing in a plain light-grey studio with no people, dressed for dinner out in a streetwear style: an oversized hoodie, cargo pants and chunky sneakers. Beside the mannequin, a small white placard on a stand reads \"STREETWEAR\" in bold black capital letters. No other text or logos anywhere in the image.",
+    "seed": 702,
+    "requirements": [
+      "There is a faceless display mannequin, not a real person",
+      "The only text in the image is on the placard",
+      "The mannequin wears a hoodie",
+      "The mannequin wears chunky sneakers"
+    ],
+    "expected_text": "STREETWEAR",
+    "model": "black-forest-labs/flux.2-klein-4b",
+    "aspect_ratio": "1:1",
+    "file": "streetwear.jpg",
+    "media_type": "image/jpeg",
+    "cost": 0.014,
+    "seconds": 3.7
+  },
+  {
+    "name": "preppy",
+    "prompt": "Fashion catalog photograph of a faceless smooth grey display mannequin standing in a plain light-grey studio with no people, dressed for dinner out in a preppy style: a navy blazer, a striped button-down shirt and chinos. Beside the mannequin, a small white placard on a stand reads \"PREPPY\" in bold black capital letters. No other text or logos anywhere in the image.",
+    "seed": 703,
+    "requirements": [
+      "There is a faceless display mannequin, not a real person",
+      "The only text in the image is on the placard",
+      "The mannequin wears a blazer",
+      "The mannequin wears a striped shirt"
+    ],
+    "expected_text": "PREPPY",
+    "model": "black-forest-labs/flux.2-klein-4b",
+    "aspect_ratio": "1:1",
+    "file": "preppy.jpg",
+    "media_type": "image/jpeg",
+    "cost": 0.014,
+    "seconds": 2.0
+  },
+  {
+    "name": "vintage",
+    "prompt": "Fashion catalog photograph of a faceless smooth grey display mannequin standing in a plain light-grey studio with no people, dressed for dinner out in a vintage style: high-waisted pleated trousers, a tucked-in shirt and suspenders. Beside the mannequin, a small white placard on a stand reads \"VINTAGE\" in bold black capital letters. No other text or logos anywhere in the image.",
+    "seed": 704,
+    "requirements": [
+      "There is a faceless display mannequin, not a real person",
+      "The only text in the image is on the placard",
+      "The mannequin wears suspenders",
+      "The mannequin wears high-waisted trousers"
+    ],
+    "expected_text": "VINTAGE",
+    "model": "black-forest-labs/flux.2-klein-4b",
+    "aspect_ratio": "1:1",
+    "file": "vintage.jpg",
+    "media_type": "image/jpeg",
+    "cost": 0.014,
+    "seconds": 2.2
+  },
+  {
+    "name": "boho",
+    "prompt": "Fashion catalog photograph of a faceless smooth grey display mannequin standing in a plain light-grey studio with no people, dressed for dinner out in a boho style: a flowy patterned maxi skirt and a fringed suede vest. Beside the mannequin, a small white placard on a stand reads \"BOHO\" in bold black capital letters. No other text or logos anywhere in the image.",
+    "seed": 705,
+    "requirements": [
+      "There is a faceless display mannequin, not a real person",
+      "The only text in the image is on the placard",
+      "The mannequin wears a maxi skirt",
+      "There is fringe on the clothing"
+    ],
+    "expected_text": "BOHO",
+    "model": "black-forest-labs/flux.2-klein-4b",
+    "aspect_ratio": "1:1",
+    "file": "boho.jpg",
+    "media_type": "image/jpeg",
+    "cost": 0.014,
+    "seconds": 2.9
+  }
+]
