@@ -6,6 +6,7 @@ import pytest
 
 IMAGESETS = Path(__file__).resolve().parents[1] / 'imagesets'
 SETS = ['patrick-occasions', 'gabriel-aesthetics']
+EXTENSIONS = {'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp'}  # as imagesets/generate.py names them
 
 
 def load(name):
@@ -23,6 +24,8 @@ def test_manifest_matches_prompts_and_records_each_image(name):
         assert (folder / entry['file']).is_file(), f'{name}/{entry["file"]} is missing'
         assert isinstance(entry['cost'], (int, float)) and entry['cost'] > 0, 'cost must come from the reply'
         assert entry['model'] and entry['media_type'].startswith('image/')
+        assert Path(entry['file']).suffix == EXTENSIONS[entry['media_type']], \
+            f'{name}/{entry["file"]}: extension does not match {entry["media_type"]}'
 
 
 @pytest.mark.parametrize('name', SETS)
